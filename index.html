@@ -130,6 +130,56 @@
   #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
   #pratica .dark { left:880px; top:280px; width:624px; font-size:24px; line-height:1.7; white-space:pre-wrap } #pratica .saida { position:absolute; left:880px; top:690px; width:624px; box-sizing:border-box; background:var(--tinta); color:#9FE3A8; border-radius:18px; padding:20px 28px; font:700 26px var(--mono) }
 </style>
+<!-- VIVO:css -->
+<style>
+.vv-b2 { background:var(--tinta) !important; box-shadow:none !important }
+.vv-btn { all:unset; cursor:pointer; padding:10px 16px; border-radius:12px; background:var(--branco); color:var(--tinta); font:700 19px var(--mono); box-shadow:var(--sombra); border:3px solid transparent; transition:.2s }
+.vv-btn.on { border-color:var(--acento); color:var(--acento) }
+.vv-btn.ok { border-color:#128A4A; color:#128A4A; background:#E4F6EA }
+@keyframes vvtreme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+.vv-btn.x { border-color:#D7141D; background:#FDE4E5; animation:vvtreme .4s }
+/* terminal de treino */
+.tt-term { position:absolute; left:96px; top:255px; width:860px; height:440px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:16px 22px; font:600 17px/1.45 var(--mono); overflow:auto; box-shadow:var(--sombra); white-space:pre-wrap }
+.tt-term .p { color:#7EE2A0 } .tt-term .v { color:#FFC978 } .tt-term .e { color:#FF8A8F } .tt-term .c { color:#8a8f98 }
+.tt-cmd { position:absolute; left:980px; top:255px; width:524px; display:grid; gap:7px }
+.tt-cmd .vv-btn { font-size:16px; padding:8px 12px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.tt-exp { position:absolute; left:96px; top:715px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
+.tt-exp b { color:#FFC978 } .tt-exp code { font:700 20px var(--mono); color:#9FE3A8 }
+/* navegador x servidor */
+.ns-nav { position:absolute; left:96px; top:255px; width:860px; height:420px; background:#fff; border-radius:18px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
+.ns-bar { background:#E9EAE6; padding:12px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.ns-bar .vv-btn { font-size:16px; padding:7px 12px }
+.ns-pg { flex:1; padding:26px 30px; font:600 30px var(--txt) }
+.ns-pg.err { color:#555; font-size:24px } .ns-pg h1 { font:800 34px var(--txt); margin:0 0 8px } .ns-pg small { display:block; font:500 19px var(--txt); color:#777; margin-top:10px }
+.ns-srv { position:absolute; left:990px; top:255px; width:514px; height:420px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:14px 18px; font:600 15px/1.5 var(--mono); overflow:hidden; display:flex; flex-direction:column }
+.ns-srv .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; color:#9aa; font-weight:800 }
+.ns-srv .top button { all:unset; cursor:pointer; padding:6px 12px; border-radius:10px; font:800 15px var(--txt); background:#1E4A2E; color:#9FE3A8 }
+.ns-srv .top button.off { background:#5A1E22; color:#FFB3B6 }
+.ns-srv .log { flex:1; overflow:auto; white-space:pre-wrap } .ns-srv .g { color:#7EE2A0 } .ns-srv .r { color:#FF8A8F } .ns-srv .y { color:#FFC978 }
+.ns-exp { position:absolute; left:96px; top:700px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
+.ns-exp b { color:#FFC978 } .ns-exp code { font:700 20px var(--mono); color:#9FE3A8 }
+/* monte o JSON */
+.mj-ctl { position:absolute; left:96px; top:255px; width:700px; display:grid; gap:14px }
+.mj-l { background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:12px 16px }
+.mj-l > b { display:block; font:800 16px var(--mono); color:var(--tinta2); text-transform:uppercase; margin-bottom:8px }
+.mj-l .vv-btn { font-size:18px; padding:7px 12px; margin-right:6px }
+.mj-out { position:absolute; left:830px; top:255px; width:674px; height:330px; box-sizing:border-box; background:#1E1F22; color:#E8E8E8; border-radius:18px; padding:18px 24px; font:600 22px/1.5 var(--mono); white-space:pre; border:5px solid #7EE2A0; transition:border-color .3s }
+.mj-out.bad { border-color:#FF5F57 } .mj-out .x { background:#5A1E22; color:#FFB3B6; border-radius:4px } .mj-out .k { color:#8FD3FF } .mj-out .s { color:#9FE3A8 } .mj-out .n { color:#FFC978 }
+.mj-st { position:absolute; left:830px; top:600px; width:674px; min-height:200px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 22px; font:500 22px/1.4 var(--txt) }
+.mj-st b { color:#FFC978 } .mj-st code { font:700 19px var(--mono); color:#9FE3A8 } .mj-st .tt { font:800 26px var(--txt); display:block; margin-bottom:6px }
+/* do banco ao JSON */
+.bj-et { position:absolute; left:96px; top:260px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px }
+.bj-c { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:14px 16px; opacity:.35; transition:.4s; border:4px solid transparent; min-height:230px; box-sizing:border-box }
+.bj-c.vis { opacity:1 } .bj-c.on { border-color:var(--acento); transform:translateY(-6px) }
+.bj-c > b { display:block; font:800 20px var(--txt); margin-bottom:8px } .bj-c > b span { font-size:28px }
+.bj-c pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:12px; padding:10px 12px; font:600 15px/1.45 var(--mono); white-space:pre-wrap }
+.bj-c pre .y { color:#FFC978 } .bj-c pre .g { color:#9FE3A8 } .bj-c pre .b { color:#8FD3FF }
+.bj-exp { position:absolute; left:96px; top:540px; width:1408px; min-height:170px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:20px 28px; font:500 26px/1.4 var(--txt) }
+.bj-exp b { color:#FFC978 } .bj-exp code { font:700 22px var(--mono); color:#9FE3A8 }
+.bj-nav { position:absolute; left:96px; top:760px; display:flex; gap:14px; align-items:center; font:700 20px var(--mono); color:var(--tinta2) }
+.bj-nav .btn { padding:14px 24px; font-size:22px }
+</style>
+<!-- /VIVO:css -->
 </head>
 <body data-titulo="Programação Web Back-end · Aula 04" data-tema="papel">
 <div id="stage">
@@ -335,6 +385,25 @@
     </div>
   </section>
 
+<!-- VIVO:montaj -->
+  <section class="slide" id="montaj" data-nome="Monte o JSON">
+    <header class="cab"><span class="cod">// laboratório · escolha e veja</span><h2 class="tit enx">Monte a ficha do livro</h2></header>
+    <div class="mj-ctl" data-sem-clique id="mjC"></div>
+    <pre class="mj-out" id="mjO"></pre>
+    <div class="mj-st" id="mjS"></div>
+  </section>
+
+  <section class="slide quizslide" id="quizm4" data-nome="Pausa rápida">
+    <span class="qtag en">// PAUSA RÁPIDA</span>
+    <div class="qpergunta en" style="--d:100">Qual destes é um<br><span class="destaque">JSON válido</span>?</div>
+    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#qm4e">
+      <button class="op"><span class="l">A</span>{ 'titulo': 'Duna' }</button>
+      <button class="op"><span class="l">B</span>{ "ativo": True }</button>
+      <button class="op"><span class="l">C</span>{ "ano": 1965, "ativo": true }</button>
+    </div>
+    <div class="explica" id="qm4e">JSON usa <b>aspas duplas</b> e <b>true/false/null</b> em minúsculo. A usa aspas simples; B usa o True do Python.</div>
+  </section>
+<!-- /VIVO:montaj -->
   <section class="slide" id="validador" data-nome="Caça-erros JSON">
     <header class="cab"><span class="cod">// QUIZ 2 · caça-erros</span><h2 class="tit enx">Esse JSON é válido?</h2></header>
     <textarea id="vT" spellcheck="false"></textarea>
@@ -367,6 +436,28 @@
     </div>
   </section>
 
+<!-- VIVO:bancoj -->
+  <section class="slide" id="bancoj" data-nome="Do banco ao JSON">
+    <header class="cab"><span class="cod">// simulação · a viagem do dado</span><h2 class="tit enx">Do banco ao JSON</h2></header>
+    <div class="bj-et">
+      <div class="bj-c" data-k="0"><b><span>🗄️</span> 1. Banco</b><pre>ID │ TITULO │ AUTOR │ ANO
+ 1 │ Duna   │ Frank │ 1965</pre></div>
+      <div class="bj-c" data-k="1"><b><span>🐍</span> 2. fetchone()</b><pre>livro = <span class="y">(1, 'Duna',
+  'Frank Herbert', 1965)</span>
+<span style="color:#888"># uma tupla</span></pre></div>
+      <div class="bj-c" data-k="2"><b><span>📒</span> 3. dict</b><pre>{<span class="b">'id_livro'</span>: 1,
+ <span class="b">'titulo'</span>: <span class="g">'Duna'</span>,
+ <span class="b">'disponivel'</span>: <span class="y">True</span>,
+ <span class="b">'resumo'</span>: <span class="y">None</span>}</pre></div>
+      <div class="bj-c" data-k="3"><b><span>📨</span> 4. jsonify → JSON</b><pre>{<span class="b">"id_livro"</span>: 1,
+ <span class="b">"titulo"</span>: <span class="g">"Duna"</span>,
+ <span class="b">"disponivel"</span>: <span class="y">true</span>,
+ <span class="b">"resumo"</span>: <span class="y">null</span>}</pre></div>
+    </div>
+    <div class="bj-exp" id="bjX"></div>
+    <div class="bj-nav" data-sem-clique><button class="btn vv-b2" id="bjA">◀</button><button class="btn" id="bjP">▶ próximo passo</button><span id="bjN"></span></div>
+  </section>
+<!-- /VIVO:bancoj -->
   <section class="slide" id="pratica" data-nome="Mão na massa">
     <header class="cab"><span class="cod">// 19 · mão na massa</span><h2 class="tit enx">Sua primeira ficha JSON</h2></header>
     <div class="passos">
@@ -527,5 +618,52 @@ app.<span class="f">run</span>(debug=<span class="k">True</span>)</div>
     ["No Flask, qual função devolve um dict como JSON?", ["jsonify()", "print()", "input()", "app.run()"], 0]
   ], "Perfeito! POO e JSON dominados 🏆");
 </script>
+<!-- VIVO:js -->
+<script>
+(function(){
+  const $ = id => document.getElementById(id); const conf = el => { if (typeof confete === "function") { const r = el.getBoundingClientRect(); confete(r.left + r.width/2, r.top + r.height/2); } };
+  /* ---- monte o JSON ---- */
+  const F = [
+    ["titulo", [['"Duna"', 1, 'Texto (string) vai entre <b>aspas duplas</b>. ✔'], ["'Duna'", 0, 'Aspas <b>simples</b> não valem em JSON! Use <code>"Duna"</code>.'], ['Duna', 0, 'Texto <b>sem aspas</b>: o JSON acha que é um comando e quebra.']]],
+    ["ano_publicacao", [['1965', 1, 'Número vai <b>sem aspas</b>. ✔'], ['"1965"', 2, 'É válido, mas vira <b>texto</b>, não número: não dá para fazer contas. 🤏'], ['1.965', 2, 'Válido, mas é o número <b>um vírgula nove</b>… JSON usa ponto como decimal!']]],
+    ["disponivel", [['true', 1, 'Verdadeiro/falso em JSON é <code>true</code>/<code>false</code>, <b>minúsculo</b>. ✔'], ['True', 0, '<code>True</code> com maiúscula é do <b>Python</b>, não do JSON. O <b>jsonify</b> faz essa troca para você.'], ['"sim"', 2, 'Válido, mas é só um <b>texto</b>. Para sim/não, use <code>true</code>/<code>false</code>.']]],
+    ["generos", [['["ficção", "aventura"]', 1, 'Lista = <b>colchetes</b> [ ] com itens separados por <b>vírgula</b>. ✔'], ['"ficção", "aventura"', 0, 'Vários valores <b>sem colchetes</b>: o JSON não entende. Use <code>[ ]</code>.'], ['["ficção" "aventura"]', 0, 'Faltou a <b>vírgula</b> entre os itens da lista!']]]
+  ];
+  let esc;
+  function mj(){
+    $("mjC").innerHTML = F.map((f, i) => '<div class="mj-l"><b>' + f[0] + '</b>' + f[1].map((o, j) => '<button class="vv-btn' + (esc[i] === j ? ' on' : '') + '" data-f="' + i + '" data-o="' + j + '">' + o[0].replace(/</g,"&lt;") + '</button>').join("") + '</div>').join("");
+    $("mjC").querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); esc[+b.dataset.f] = +b.dataset.o; mj(); dica(+b.dataset.f); });
+    const ruim = F.some((f, i) => f[1][esc[i]][1] === 0);
+    $("mjO").classList.toggle("bad", ruim);
+    $("mjO").innerHTML = "{\n" + F.map((f, i) => { const o = f[1][esc[i]]; const v = o[0].replace(/</g,"&lt;"); return '  <span class="k">"' + f[0] + '"</span>: ' + (o[1] === 0 ? '<span class="x">' + v + '</span>' : '<span class="' + (/^[\d.]+$|^true$/.test(o[0]) ? 'n' : 's') + '">' + v + '</span>'); }).join(",\n") + "\n}";
+  }
+  function dica(i){
+    const ruim = F.some((f, k) => f[1][esc[k]][1] === 0), meh = F.some((f, k) => f[1][esc[k]][1] === 2);
+    const tt = ruim ? '❌ JSON inválido' : meh ? '⚠️ Válido, mas dá para melhorar' : '✅ JSON perfeito!';
+    $("mjS").innerHTML = '<span class="tt">' + tt + '</span>' + (i >= 0 ? '<b>' + F[i][0] + ':</b> ' + F[i][1][esc[i]][2] : 'Troque as opções à esquerda e veja o JSON mudar. A borda fica <b>vermelha</b> quando o JSON quebra.');
+    if (!ruim && !meh && i >= 0) conf($("mjO"));
+  }
+  Deck.on("montaj", { entra(){ esc = [0, 0, 0, 0]; mj(); dica(-1); } });
+
+  /* ---- do banco ao JSON ---- */
+  const B = [
+    "O livro está guardado no <b>banco de dados</b>, numa tabela com linhas e colunas — como uma planilha.",
+    "O <code>cursor.fetchone()</code> traz a linha para o Python como uma <b>tupla</b>: só os valores, na ordem, <b>sem os nomes</b> das colunas. 🤔 Quem lê não sabe o que é o 1965…",
+    "Então montamos um <b>dicionário</b>: cada valor ganha um <b>nome</b> (chave). Repare: é Python, com aspas simples, <code>True</code> e <code>None</code>.",
+    "<code>return jsonify(livro)</code> transforma o dict em <b>JSON</b>: aspas <b>duplas</b>, <code>True → true</code>, <code>None → null</code>. É isso que o Postman/navegador recebe! 🎉"
+  ];
+  let bk = 0;
+  function bm(){
+    document.querySelectorAll("#bancoj .bj-c").forEach((c, i) => { c.classList.toggle("vis", i <= bk); c.classList.toggle("on", i === bk); });
+    $("bjX").innerHTML = B[bk]; $("bjN").textContent = (bk + 1) + "/" + B.length;
+    $("bjP").textContent = bk === B.length - 1 ? "↺ de novo" : "▶ próximo passo";
+    if (bk === B.length - 1) conf(document.querySelector('#bancoj .bj-c[data-k="3"]'));
+  }
+  $("bjP").onclick = e => { e.stopPropagation(); bk = bk === B.length - 1 ? 0 : bk + 1; bm(); };
+  $("bjA").onclick = e => { e.stopPropagation(); if (bk) { bk--; bm(); } };
+  Deck.on("bancoj", { entra(){ bk = 0; bm(); } });
+})();
+</script>
+<!-- /VIVO:js -->
 </body>
 </html>
