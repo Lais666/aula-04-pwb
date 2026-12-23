@@ -6,480 +6,189 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 04 — POO em visão geral + JSON | Programação Web Back-end</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
-<link rel="stylesheet" href="deck/comum.css?v=2">
-<style>
-  .code .k { color:#FF8A8F } .code .s { color:#9FE3A8 } .code .f { color:#8FD3FF } .code .n { color:#FFC978 } .code .c { color:#7d8188 }
-  .dark { background:#1E1F22; color:#E8E8E8; border-radius:20px; padding:26px 32px; box-sizing:border-box; font:500 25px/1.6 var(--mono); box-shadow:var(--sombra); white-space:pre }
-  .dark .k { color:#FF8A8F } .dark .s { color:#9FE3A8 } .dark .f { color:#8FD3FF } .dark .n { color:#FFC978 } .dark .c { color:#7d8188 }
-
-  /* Tour */
-  #tour .mega { left:96px; top:250px; font-size:120px; width:1408px }
-  #tour .sub { left:96px; top:560px; width:1100px }
-  #tour .chips { left:96px; top:700px; display:flex; flex-wrap:wrap; gap:12px; width:1408px }
-  #tour .chips .chip { font-size:22px }
-
-  /* Fábrica de bolos */
-  #fabrica .forma { left:96px; top:290px; width:520px; background:var(--branco); border-radius:24px; padding:28px; box-sizing:border-box; box-shadow:var(--sombra) }
-  #fabrica .forma h3 { font:400 40px var(--tit); text-transform:uppercase; margin:0 0 6px; color:var(--acento) }
-  #fabrica .forma .lb { font:700 20px var(--mono); color:var(--cinza); margin:16px 0 8px }
-  #fabrica .forma .tg { margin:0 8px 8px 0 }
-  #fabrica .forma .btn { margin-top:18px; width:100%; text-align:center; box-sizing:border-box }
-  .tg { all:unset; cursor:pointer; display:inline-block; padding:12px 18px; border-radius:14px; border:3px solid var(--linha); background:var(--branco); font:700 22px var(--txt); transition:.2s }
-  .tg.on { border-color:var(--acento); background:var(--acento2) }
-  #fabrica .forno { left:660px; top:290px; width:844px; height:540px; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-content:start }
-  .bolo { background:var(--branco); border-radius:20px; padding:18px 22px; box-shadow:var(--sombra); animation: assa .7s var(--mola) }
-  @keyframes assa { from { opacity:0; transform:translateY(-60px) scale(.6) rotate(-6deg) } }
-  .bolo .ico { font-size:56px; float:left; margin-right:14px }
-  .bolo b { font:800 24px var(--mono); display:block; color:var(--acento) }
-  .bolo span { font:600 20px/1.5 var(--mono); color:var(--tinta2) }
-  #fabrica .vazio { grid-column:span 2; font:600 26px var(--txt); color:var(--cinza); border:4px dashed var(--linha); border-radius:20px; padding:60px; text-align:center }
-
-  /* Cartão Aluno */
-  #atributos .uml { left:96px; top:290px; width:520px; border:4px solid var(--tinta); border-radius:8px; background:var(--branco); font:600 26px/1.6 var(--mono); box-shadow:var(--sombra) }
-  #atributos .uml div { padding:14px 24px; border-bottom:4px solid var(--tinta) } #atributos .uml div:last-child { border:0 }
-  #atributos .uml .nome { text-align:center; font:400 40px var(--tit); background:var(--tinta); color:#fff }
-  #atributos .lado { left:680px; top:290px; width:824px; display:grid; gap:16px }
-
-  /* Cofre */
-  #cofre .dark { left:96px; top:290px; width:760px }
-  #cofre .painel { left:910px; top:290px; width:594px; background:var(--branco); border-radius:24px; padding:30px; box-sizing:border-box; box-shadow:var(--sombra); text-align:center }
-  #cofre .saldo { font:400 110px/1 var(--tit); color:var(--ok); margin:10px 0 }
-  #cofre .msg { font:600 24px/1.4 var(--txt); min-height:70px; margin:12px 0 }
-  #cofre .bts { display:flex; gap:12px; justify-content:center }
-  #cofre .bts .btn { padding:16px 22px; font-size:22px }
-
-  /* Herança */
-  #heranca .foto { left:1100px; top:290px; width:404px; height:303px }
-  #heranca svg.ln { left:96px; top:290px; width:960px; height:540px; overflow:visible }
-  .cls { position:absolute; width:300px; background:var(--branco); border:4px solid var(--tinta); border-radius:10px; font:600 21px/1.5 var(--mono); box-shadow:var(--sombra) }
-  .cls b { display:block; background:var(--tinta); color:#fff; text-align:center; font:400 32px var(--tit); padding:6px }
-  .cls p { margin:0; padding:10px 16px }
-  .cls p.novo { color:var(--acento) }
-  #heranca .nota { left:1100px; top:630px; width:404px; font:600 23px/1.4 var(--txt); color:var(--tinta2) }
-
-  /* Polimorfismo */
-  #polimorfismo .foto { left:96px; top:290px; width:420px; height:315px }
-  #polimorfismo .aparelhos { left:560px; top:290px; width:944px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
-  .ap { background:var(--branco); border-radius:22px; padding:24px; box-shadow:var(--sombra); text-align:center; min-height:300px; box-sizing:border-box }
-  .ap .ico { font-size:96px; transition:.4s var(--mola); filter:grayscale(1) opacity(.5) }
-  .ap.on .ico { filter:none; transform:scale(1.15) }
-  .ap h3 { font:400 34px var(--tit); margin:8px 0 }
-  .ap p { font:600 22px/1.4 var(--mono); color:var(--cinza); min-height:60px; margin:0 }
-  .ap.on p { color:var(--ok) }
-  #polimorfismo .acoes { left:96px; top:640px; width:420px }
-  #polimorfismo .acoes .btn { width:100%; text-align:center; box-sizing:border-box; font-size:30px }
-  #polimorfismo .acoes p { font:600 22px/1.4 var(--txt); color:var(--cinza) }
-  #polimorfismo .dica { left:560px; top:630px; width:944px }
-
-  /* Relacionamentos */
-  #relacoes .bx { top:280px; width:680px; height:460px; background:var(--branco); border-radius:24px; padding:28px; box-sizing:border-box; box-shadow:var(--sombra) }
-  #relacoes .a { left:96px } #relacoes .c { left:824px }
-  #relacoes h3 { font:400 44px var(--tit); text-transform:uppercase; margin:0 }
-  #relacoes .bx > p { font:500 22px/1.4 var(--txt); color:var(--cinza); margin:6px 0 16px }
-  #relacoes .todo { font-size:54px; transition:.5s var(--ease) }
-  #relacoes .partes { display:flex; gap:12px; margin:8px 0 12px; font-size:44px; min-height:56px }
-  #relacoes .partes span { transition:.6s var(--ease) }
-  #relacoes .partes span.some { opacity:0; transform:translateY(40px) rotate(30deg) scale(.4) }
-  #relacoes .todo.some { opacity:.1; transform:scale(.6) }
-  #relacoes .btn { font-size:22px; padding:14px 22px }
-  #relacoes .res { font:600 21px/1.3 var(--txt); margin-top:10px; min-height:56px }
-  #relacoes .enum { left:96px; top:745px; width:1408px }
-
-  /* Diagrama */
-  #diagrama svg { left:96px; top:270px; width:1408px; height:560px; overflow:visible }
-  #diagrama .t { font:400 30px var(--tit); fill:#fff } #diagrama .a { font:600 20px var(--mono); fill:var(--tinta) }
-
-  /* JSON sintaxe */
-  #sintaxe .foto { left:1100px; top:290px; width:404px; height:303px }
-  #sintaxe .dark { left:96px; top:290px; width:960px; font-size:32px; line-height:1.7 }
-  #sintaxe .regras { left:1100px; top:620px; width:404px; display:grid; gap:10px }
-  #sintaxe .regras div { font:700 22px var(--txt); background:var(--branco); border-radius:14px; padding:12px 18px; box-shadow:var(--sombra) }
-  .tk { all:unset; cursor:pointer; border-radius:6px; padding:0 4px; border-bottom:3px dotted rgba(255,255,255,.35) }
-  .tk:hover, .tk.on { background:rgba(255,255,255,.14) }
-
-  /* Tipos */
-  #tipos .dark { left:96px; top:290px; width:820px; font-size:30px; line-height:1.75 }
-  #tipos .info { left:960px; top:290px; width:544px; min-height:300px; background:var(--branco); border-radius:22px; padding:30px; box-sizing:border-box; box-shadow:var(--sombra) }
-  #tipos .info h3 { font:400 54px/1 var(--tit); text-transform:uppercase; margin:0 0 14px; color:var(--acento) }
-  #tipos .info p { font:500 25px/1.45 var(--txt); margin:0 }
-  #tipos .cont { left:960px; top:620px; font:700 22px var(--mono); color:var(--cinza) }
-
-  /* Coleção */
-  #colecao .dark { left:96px; top:280px; width:760px; font-size:23px; line-height:1.5 }
-  #colecao .lado { left:900px; top:290px; width:604px; display:grid; gap:16px } #colecao .robo { left:96px; top:560px; width:760px; height:280px; object-fit:cover; border-radius:20px }
-
-  /* Validador */
-  #validador textarea { position:absolute; left:96px; top:280px; width:860px; height:440px; box-sizing:border-box; border:0; outline:4px solid transparent; border-radius:20px; padding:24px 28px; background:#1E1F22; color:#E8E8E8; font:500 28px/1.55 var(--mono); resize:none; transition:outline-color .3s }
-  #validador textarea.ok { outline-color:var(--ok) } #validador textarea.ruim { outline-color:var(--acento) }
-  #validador .st { left:1000px; top:280px; width:504px; min-height:240px; border-radius:22px; padding:30px; box-sizing:border-box; background:var(--branco); box-shadow:var(--sombra) }
-  #validador .st .big { font:400 90px/1 var(--tit) }
-  #validador .st p { font:600 24px/1.4 var(--txt); margin:12px 0 0 }
-  #validador .erros { left:1000px; top:550px; width:504px; display:grid; grid-template-columns:1fr 1fr; gap:10px }
-  #validador .erros .btn { font-size:20px; padding:14px 10px; text-align:center }
-  #validador .dica { left:96px; top:745px; width:860px; font:600 22px var(--txt); color:var(--cinza) }
-
-  /* Python <-> JSON */
-  #python .dark { top:290px; width:640px; font-size:24px }
-  #python .py { left:96px } #python .js { left:864px }
-  #python .seta { left:752px; top:410px; width:96px; text-align:center; font:400 60px var(--tit); color:var(--acento) }
-  #python .rot { position:absolute; top:250px; font:800 22px var(--mono); color:var(--acento) }
-  #python .lado { left:96px; top:650px; width:1408px; display:grid; grid-template-columns:1fr 1fr; gap:16px }
-
-  /* Prática */
-  #pratica .passos { left:96px; top:280px; width:760px; display:grid; gap:12px }
-  #pratica .passos .item { padding:12px 20px } #pratica .passos .item .bola { width:50px; height:50px; font-size:24px }
-  #pratica .dark { left:880px; top:280px; width:624px; font-size:24px; line-height:1.7; white-space:pre-wrap } #pratica .saida { position:absolute; left:880px; top:690px; width:624px; box-sizing:border-box; background:var(--tinta); color:#9FE3A8; border-radius:18px; padding:20px 28px; font:700 26px var(--mono) }
-</style>
-<!-- VIVO:css -->
-<style>
-.vv-b2 { background:var(--tinta) !important; box-shadow:none !important }
-.vv-btn { all:unset; cursor:pointer; padding:10px 16px; border-radius:12px; background:var(--branco); color:var(--tinta); font:700 19px var(--mono); box-shadow:var(--sombra); border:3px solid transparent; transition:.2s }
-.vv-btn.on { border-color:var(--acento); color:var(--acento) }
-.vv-btn.ok { border-color:#128A4A; color:#128A4A; background:#E4F6EA }
-@keyframes vvtreme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
-.vv-btn.x { border-color:#D7141D; background:#FDE4E5; animation:vvtreme .4s }
-/* terminal de treino */
-.tt-term { position:absolute; left:96px; top:255px; width:860px; height:440px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:16px 22px; font:600 17px/1.45 var(--mono); overflow:auto; box-shadow:var(--sombra); white-space:pre-wrap }
-.tt-term .p { color:#7EE2A0 } .tt-term .v { color:#FFC978 } .tt-term .e { color:#FF8A8F } .tt-term .c { color:#8a8f98 }
-.tt-cmd { position:absolute; left:980px; top:255px; width:524px; display:grid; gap:7px }
-.tt-cmd .vv-btn { font-size:16px; padding:8px 12px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.tt-exp { position:absolute; left:96px; top:715px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
-.tt-exp b { color:#FFC978 } .tt-exp code { font:700 20px var(--mono); color:#9FE3A8 }
-/* navegador x servidor */
-.ns-nav { position:absolute; left:96px; top:255px; width:860px; height:420px; background:#fff; border-radius:18px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
-.ns-bar { background:#E9EAE6; padding:12px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
-.ns-bar .vv-btn { font-size:16px; padding:7px 12px }
-.ns-pg { flex:1; padding:26px 30px; font:600 30px var(--txt) }
-.ns-pg.err { color:#555; font-size:24px } .ns-pg h1 { font:800 34px var(--txt); margin:0 0 8px } .ns-pg small { display:block; font:500 19px var(--txt); color:#777; margin-top:10px }
-.ns-srv { position:absolute; left:990px; top:255px; width:514px; height:420px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:14px 18px; font:600 15px/1.5 var(--mono); overflow:hidden; display:flex; flex-direction:column }
-.ns-srv .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; color:#9aa; font-weight:800 }
-.ns-srv .top button { all:unset; cursor:pointer; padding:6px 12px; border-radius:10px; font:800 15px var(--txt); background:#1E4A2E; color:#9FE3A8 }
-.ns-srv .top button.off { background:#5A1E22; color:#FFB3B6 }
-.ns-srv .log { flex:1; overflow:auto; white-space:pre-wrap } .ns-srv .g { color:#7EE2A0 } .ns-srv .r { color:#FF8A8F } .ns-srv .y { color:#FFC978 }
-.ns-exp { position:absolute; left:96px; top:700px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
-.ns-exp b { color:#FFC978 } .ns-exp code { font:700 20px var(--mono); color:#9FE3A8 }
-/* monte o JSON */
-.mj-ctl { position:absolute; left:96px; top:255px; width:700px; display:grid; gap:14px }
-.mj-l { background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:12px 16px }
-.mj-l > b { display:block; font:800 16px var(--mono); color:var(--tinta2); text-transform:uppercase; margin-bottom:8px }
-.mj-l .vv-btn { font-size:18px; padding:7px 12px; margin-right:6px }
-.mj-out { position:absolute; left:830px; top:255px; width:674px; height:330px; box-sizing:border-box; background:#1E1F22; color:#E8E8E8; border-radius:18px; padding:18px 24px; font:600 22px/1.5 var(--mono); white-space:pre; border:5px solid #7EE2A0; transition:border-color .3s }
-.mj-out.bad { border-color:#FF5F57 } .mj-out .x { background:#5A1E22; color:#FFB3B6; border-radius:4px } .mj-out .k { color:#8FD3FF } .mj-out .s { color:#9FE3A8 } .mj-out .n { color:#FFC978 }
-.mj-st { position:absolute; left:830px; top:600px; width:674px; min-height:200px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 22px; font:500 22px/1.4 var(--txt) }
-.mj-st b { color:#FFC978 } .mj-st code { font:700 19px var(--mono); color:#9FE3A8 } .mj-st .tt { font:800 26px var(--txt); display:block; margin-bottom:6px }
-/* do banco ao JSON */
-.bj-et { position:absolute; left:96px; top:260px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px }
-.bj-c { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:14px 16px; opacity:.35; transition:.4s; border:4px solid transparent; min-height:230px; box-sizing:border-box }
-.bj-c.vis { opacity:1 } .bj-c.on { border-color:var(--acento); transform:translateY(-6px) }
-.bj-c > b { display:block; font:800 20px var(--txt); margin-bottom:8px } .bj-c > b span { font-size:28px }
-.bj-c pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:12px; padding:10px 12px; font:600 15px/1.45 var(--mono); white-space:pre-wrap }
-.bj-c pre .y { color:#FFC978 } .bj-c pre .g { color:#9FE3A8 } .bj-c pre .b { color:#8FD3FF }
-.bj-exp { position:absolute; left:96px; top:540px; width:1408px; min-height:170px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:20px 28px; font:500 26px/1.4 var(--txt) }
-.bj-exp b { color:#FFC978 } .bj-exp code { font:700 22px var(--mono); color:#9FE3A8 }
-.bj-nav { position:absolute; left:96px; top:760px; display:flex; gap:14px; align-items:center; font:700 20px var(--mono); color:var(--tinta2) }
-.bj-nav .btn { padding:14px 24px; font-size:22px }
-</style>
-<!-- /VIVO:css -->
+<link rel="stylesheet" href="deck/vivo.css?v=2">
+<link rel="stylesheet" href="aula.css?v=1">
 </head>
 <body data-titulo="Programação Web Back-end · Aula 04" data-tema="papel">
 <div id="stage">
-
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <div class="olho en" style="--d:100">// AULA 04 · PROGRAMAÇÃO WEB BACK-END</div>
-    <h1 class="mega"><span class="en" style="--d:200" data-scr>FORMAS,</span><span class="en destaque" style="--d:380">BOLOS E JSON</span></h1>
-    <p class="sub en" style="--d:600">Um tour por <b>Orientação a Objetos</b> e o formato que as APIs usam.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
+    <div class="olho en" style="--d:100">Aula 04 · Programação Web Back-end</div>
+    <h1 class="mega"><span class="en" style="--d:200">Formas,</span><span class="en destaque" style="--d:380">bolos e JSON</span></h1>
+    <p class="sub en" style="--d:600">Um passeio por <b>Orientação a Objetos</b> e o formato que as APIs usam.</p>
+    <div class="term" data-digita="> prof.ª Lais Ribeiro Sinatra · DEV CODE" data-atraso="1100"></div>
+    <div class="coz" id="cpS"></div>
   </section>
 
   <section class="slide quizslide" id="revisao" data-nome="Revisão">
-    <span class="qtag en">// LEMBRA DA AULA 03?</span>
+    <span class="qtag en">LEMBRA DA AULA 03?</span>
     <div class="qpergunta en" style="--d:100">Você quer <span class="destaque">criar</span> um cadastro.<br>Qual método HTTP?</div>
-    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#rvE">
-      <button class="op"><span class="l">A</span>GET</button>
-      <button class="op"><span class="l">B</span>POST</button>
-      <button class="op"><span class="l">C</span>DELETE</button>
+    <div class="quiz" data-certa="1" data-explica="#revisaoE">
+      <button class="op enx" style="--d:250"><span class="l">A</span>GET</button>
+      <button class="op enx" style="--d:360"><span class="l">B</span>POST</button>
+      <button class="op enx" style="--d:470"><span class="l">C</span>DELETE</button>
     </div>
-    <div class="explica" id="rvE">Isso! E os dados desse POST vão no body em… <b>JSON</b>. É o que veremos hoje. 📦</div>
+    <div class="cena"></div>
+    <div class="explica" id="revisaoE">Isso! E os dados desse POST vão no body em… <b>JSON</b>. É o que veremos hoje. 📦</div>
   </section>
 
   <section class="slide" id="roteiro" data-nome="Roteiro">
-    <header class="cab"><span class="cod">// 03 · roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
-    <div class="grade4" style="left:96px;top:320px;width:1408px">
-      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="caneta"></div><h3>Classe e objeto</h3><p>A forma e o bolo.</p></div>
-      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="pessoas"></div><h3>Pilares</h3><p>Herança, encapsulamento, polimorfismo.</p></div>
-      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="codigo"></div><h3>JSON</h3><p>A ficha que as APIs trocam.</p></div>
-      <div class="card canto pop" style="--d:550"><div class="icw" data-ic="ok"></div><h3>Caça-erros</h3><p>Validador ao vivo.</p></div>
-    </div>
-    <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">🎂 fábrica de bolos · 🔐 cofre · 📺 controle universal · ✅ validador</div>
+    <header class="cab"><span class="cod">roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
+    <div class="recs" id="rcS"></div>
   </section>
 
   <section class="slide liso" id="tour" data-nome="Tour guiado">
-    <h1 class="mega"><span class="en">Hoje é um</span> <span class="en destaque" style="--d:200">tour guiado.</span></h1>
-    <p class="sub en" style="--d:400">Orientação a Objetos é um <b>jeito de organizar o código</b> imitando coisas do mundo real. Não precisa decorar: só reconhecer quando aparecer.</p>
-    <div class="chips">
-      <span class="chip pop" style="--d:600">classe</span><span class="chip pop" style="--d:680">objeto</span><span class="chip pop" style="--d:760">atributo</span><span class="chip pop" style="--d:840">método</span><span class="chip pop" style="--d:920">encapsulamento</span><span class="chip pop" style="--d:1000">herança</span><span class="chip pop" style="--d:1080">interface</span><span class="chip pop" style="--d:1160">polimorfismo</span><span class="chip pop" style="--d:1240">enum</span><span class="chip pop" style="--d:1320">agregação</span><span class="chip pop" style="--d:1400">composição</span>
-    </div>
+    <h1 class="mega"><span class="en">Hoje é um <em class="destaque">tour guiado.</em></span></h1>
+    <p class="sub en" style="--d:200">Orientação a Objetos é um <b>jeito de organizar o código</b> imitando coisas do mundo real. Não precisa decorar: só reconhecer quando aparecer. <b>Vire as cartas!</b></p>
+    <i data-passos="1"></i>
+    <div class="cartas" id="tuC" data-sem-clique></div>
   </section>
 
   <section class="slide" id="fabrica" data-nome="Classe e objeto">
-    <header class="cab"><span class="cod">// 05 · classe × objeto</span><h2 class="tit enx">A forma faz os bolos</h2></header>
-    <div class="forma en" data-sem-clique style="--d:150">
-      <h3>class Bolo</h3><span style="font:500 21px var(--txt);color:var(--cinza)">A <b>classe</b> é a forma: o molde.</span>
-      <div class="lb">sabor =</div>
-      <button class="tg on" data-g="sabor" data-v="chocolate">🍫 chocolate</button><button class="tg" data-g="sabor" data-v="morango">🍓 morango</button><button class="tg" data-g="sabor" data-v="limão">🍋 limão</button>
-      <div class="lb">cobertura =</div>
-      <button class="tg on" data-g="cob" data-v="granulado">granulado</button><button class="tg" data-g="cob" data-v="chantilly">chantilly</button><button class="tg" data-g="cob" data-v="nenhuma">nenhuma</button>
-      <button class="btn" id="bAssar">🔥 Assar um objeto</button>
-    </div>
-    <div class="forno" id="forno"><div class="vazio">Cada bolo assado é um <b>objeto</b>.<br>Mesma forma, bolos diferentes!</div></div>
+    <header class="cab"><span class="cod">classe × objeto · asse um bolo</span><h2 class="tit enx">A forma faz os bolos</h2></header>
+    <div class="escolha en" data-sem-clique><h3>Como vai ser o bolo?</h3><small>sabor</small><div class="fila"><button class="esc" data-g="s" data-v="chocolate">🍫 chocolate</button><button class="esc" data-g="s" data-v="morango">🍓 morango</button><button class="esc" data-g="s" data-v="limão">🍋 limão</button></div><small>cobertura</small><div class="fila"><button class="esc" data-g="c" data-v="granulado">granulado</button><button class="esc" data-g="c" data-v="chantilly">chantilly</button><button class="esc" data-g="c" data-v="sem cobertura">nenhuma</button></div><button class="btn" id="bAssar">🔥 Assar um bolo</button></div>
+    <div class="molde en" style="--d:150"><b>CLASSE = a forma</b><div id="fbM"></div></div>
+    <div class="vitrine en" style="--d:300"><b>OBJETOS = os bolos</b><div id="fbV"></div></div>
+    <div class="fala" id="fbF"></div>
   </section>
 
   <section class="slide" id="atributos" data-nome="Atributos e métodos">
-    <header class="cab"><span class="cod">// 06 · atributos e métodos</span><h2 class="tit enx">O que tem e o que faz</h2></header>
-    <div class="uml zoom" style="--d:150"><div class="nome">Aluno</div><div>nome<br>idade<br>turma</div><div>estudar()<br>fazerProva()</div></div>
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#E0F3F4">🏷️</div><div><b>Atributos = características</b><span>O que o objeto <b>tem</b>: nome, idade, turma. São as "variáveis" do objeto.</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#FBE4E5">⚙️</div><div><b>Métodos = ações</b><span>O que o objeto <b>faz</b>: estudar(), fazerProva(). São "funções" do objeto.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">📁</div><div><b>Pacotes</b><span>Pastas que agrupam classes parecidas, como gavetas organizadas.</span></div></div>
-      <div class="item" data-s="4"><div class="bola" style="background:#EEE">🐍</div><div><b>Em Python</b><span><code>ana = Aluno("Ana", 16)</code> → criamos o objeto <b>ana</b> a partir da classe.</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">atributos e métodos</span><h2 class="tit enx">O que tem e o que faz</h2></header>
+    <i data-passos="3"></i>
+    <div class="cenario" id="atC"><div class="heroi" id="atH"></div><div class="tags" id="atT"></div><div class="coisa" id="atX"></div></div>
+    <div class="fila fb" data-sem-clique><button class="esc" data-a="0">📖 estudar()</button><button class="esc" data-a="1">📝 fazerProva()</button></div>
+    <div class="fala" id="atF"></div>
   </section>
 
   <section class="slide" id="cofre" data-nome="Encapsulamento">
-    <header class="cab"><span class="cod">// 07 · encapsulamento</span><h2 class="tit enx">Encapsulamento = cofre</h2></header>
-<div class="dark en" style="--d:150"><span class="k">class</span> <span class="f">Conta</span>:
-    <span class="k">def</span> <span class="f">__init__</span>(self):
-        self.<span class="n">__saldo</span> = <span class="n">100</span>  <span class="c"># privado 🔒</span>
-
-    <span class="k">def</span> <span class="f">depositar</span>(self, valor):
-        <span class="k">if</span> valor > <span class="n">0</span>:
-            self.<span class="n">__saldo</span> += valor</div>
-    <div class="painel en" data-sem-clique style="--d:300">
-      <div class="qtag">// saldo da conta</div>
-      <div class="saldo" id="cS">R$ 100</div>
-      <div class="msg" id="cM">Tente mexer no saldo!</div>
-      <div class="bts"><button class="btn sec" id="cHack">✋ conta.__saldo = 9999</button><button class="btn" id="cDep">depositar(50)</button></div>
-    </div>
+    <header class="cab"><span class="cod">encapsulamento · tente mexer</span><h2 class="tit enx">Encapsulamento = cofre</h2></header>
+    <div class="cenario" id="cfC"><div class="cfr" id="cfX"></div><div class="mao" id="cfM">✋</div><div class="guiche" id="cfG"><b>CAIXA</b><div id="cfA"></div></div></div>
+    <div class="fila fb" data-sem-clique><button class="esc" data-a="0">✋ Pegar o dinheiro na mão</button><button class="esc" data-a="1">➕ Depositar R$ 50 no caixa</button><button class="esc" data-a="2">🤔 Depositar R$ −50</button></div>
+    <div class="fala" id="cfF"></div>
   </section>
 
   <section class="slide" id="heranca" data-nome="Herança">
-    <header class="cab"><span class="cod">// 08 · herança</span><h2 class="tit enx">Herança: puxou da família</h2></header>
-    <svg class="ln" viewBox="0 0 960 540"><g class="desenha" style="--d:300" fill="none" stroke="var(--tinta)" stroke-width="4"><path d="M480 170 V230 M170 230 H790 M170 230 V300 M790 230 V300"/><path d="M466 184 L480 160 L494 184 Z" fill="var(--tinta)"/></g></svg>
-    <div class="cls pop" style="left:426px;top:290px;--d:100"><b>Pessoa</b><p>nome<br>falar()</p></div>
-    <div class="cls" data-s="1" style="left:116px;top:590px"><b>Aluno</b><p style="opacity:.5">nome · falar()</p><p class="novo">+ matricula</p></div>
-    <div class="cls" data-s="2" style="left:736px;top:590px"><b>Professor</b><p style="opacity:.5">nome · falar()</p><p class="novo">+ salario</p></div>
-    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/heranca.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
-    <div class="nota" data-s="3">Aluno e Professor <b>herdam</b> tudo de Pessoa e ainda ganham coisas próprias. <b>Classe abstrata</b> = uma forma que serve só de base (ninguém é "só Pessoa").</div>
+    <header class="cab"><span class="cod">herança</span><h2 class="tit enx">Herança: puxou da família</h2></header>
+    <i data-passos="3"></i>
+    <div class="cenario" id="heC"><svg viewBox="0 0 1408 440"><path id="heL" d="M664 184V212H191V238M664 212H891V238" fill="none"/></svg><div class="fam" id="he0" style="left:604px;top:8px"></div><div class="fam" id="he1" style="left:130px;top:238px"></div><div class="fam" id="he2" style="left:830px;top:238px"></div></div>
+    <div class="fila fb" data-sem-clique><button class="esc" id="heB">🗣️ falar()</button></div>
+    <div class="fala" id="heF"></div>
   </section>
 
   <section class="slide" id="polimorfismo" data-nome="Polimorfismo e interface">
-    <header class="cab"><span class="cod">// 09 · interface e polimorfismo</span><h2 class="tit enx">Mesmo botão, ações diferentes</h2></header>
-    <figure class="foto zoom" style="margin:0"><img src="img/controle.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
-    <div class="aparelhos">
-      <div class="ap"><div class="ico">📺</div><h3>TV</h3><p id="p0">ligar()</p></div>
-      <div class="ap"><div class="ico">❄️</div><h3>Ar-condicionado</h3><p id="p1">ligar()</p></div>
-      <div class="ap"><div class="ico">🔊</div><h3>Som</h3><p id="p2">ligar()</p></div>
-    </div>
-    <div class="acoes" data-sem-clique><button class="btn" id="bLigar">⏻ ligar()</button><p>Um comando, cada um responde do seu jeito.</p></div>
-    <div class="dica item" data-s="1"><div class="bola" style="background:#FFF1DC">🔌</div><div><b>Interface = contrato · Polimorfismo = muitas formas</b><span>A interface diz "todo aparelho TEM que ter ligar()". Cada aparelho faz ligar() do seu jeito.</span></div></div>
+    <header class="cab"><span class="cod">interface e polimorfismo</span><h2 class="tit enx">Mesmo botão, ações diferentes</h2></header>
+    <i data-passos="2"></i>
+    <div class="cenario" id="poC"><button class="ctr4" id="poB" data-sem-clique><i>⏻</i><b>ligar()</b><u></u><u></u><u></u></button>
+      <div class="apa" id="po0"><div class="tv"><span>📡</span></div><b>TV</b><small></small></div><div class="apa" id="po1"><div class="arc"><i></i><i></i><i></i></div><b>Ar-condicionado</b><small></small></div><div class="apa" id="po2"><div class="som"><i></i><i></i></div><b>Som</b><small></small></div></div>
+    <div class="fala" id="poF"></div>
   </section>
 
   <section class="slide" id="relacoes" data-nome="Relacionamentos e enum">
-    <header class="cab"><span class="cod">// 10 · relacionamentos</span><h2 class="tit enx">Agregação × composição</h2></header>
-    <div class="bx a en" data-sem-clique style="--d:150"><h3 style="color:var(--teal)">Agregação</h3><p>"Tem um", mas cada um vive sozinho.</p>
-      <div class="todo" id="rT1">🏆 Time</div><div class="partes" id="rP1"><span>⚽</span><span>🧍</span><span>🧍</span><span>🧍</span></div>
-      <button class="btn sec" id="rB1">💥 acabar com o time</button><div class="res" id="rR1"></div></div>
-    <div class="bx c en" data-sem-clique style="--d:300"><h3 style="color:var(--acento)">Composição</h3><p>"É feito de": sem o todo, as partes somem.</p>
-      <div class="todo" id="rT2">🏠 Casa</div><div class="partes" id="rP2"><span>🛏️</span><span>🛁</span><span>🍳</span><span>🛋️</span></div>
-      <button class="btn" id="rB2">💥 demolir a casa</button><div class="res" id="rR2"></div></div>
-    <div class="enum item" data-s="1"><div class="bola" style="background:#E0F3F4">🚦</div><div><b>Enum (enumeração) = lista fechada de opções</b><span>Ex.: <code>Status.PENDENTE · Status.PAGO · Status.CANCELADO</code> — não dá pra inventar outro valor.</span></div></div>
+    <header class="cab"><span class="cod">relacionamentos</span><h2 class="tit enx">Quem depende de quem?</h2></header>
+    <i data-passos="2"></i>
+    <div class="abas" data-sem-clique><button class="esc">🏆 Agregação</button><button class="esc">🏠 Composição</button><button class="esc">🚦 Enum</button></div>
+    <div class="cenario baixo" id="reC"></div>
+    <div class="fila fb" data-sem-clique id="reB"></div>
+    <div class="fala" id="reF"></div>
   </section>
 
   <section class="slide" id="diagrama" data-nome="Diagrama de classes">
-    <header class="cab"><span class="cod">// 11 · documentação</span><h2 class="tit enx">Diagrama de classes (UML)</h2></header>
-    <svg viewBox="0 0 1408 560">
-      <g class="desenha" style="--d:200" fill="none" stroke="var(--tinta)" stroke-width="4">
-        <rect x="80" y="40" width="340" height="260" rx="8" fill="#fff"/><path d="M80 100 H420 M80 200 H420"/>
-        <rect x="534" y="40" width="340" height="260" rx="8" fill="#fff"/><path d="M534 100 H874 M534 200 H874"/>
-        <rect x="988" y="40" width="340" height="260" rx="8" fill="#fff"/><path d="M988 100 H1328 M988 200 H1328"/>
-        <path d="M420 170 H534"/><path d="M874 170 H988"/><path d="M874 170 l24 -12 l24 12 l-24 12 z" fill="var(--tinta)"/>
-      </g>
-      <g class="en" style="--d:900">
-        <rect x="82" y="42" width="336" height="56" fill="var(--tinta)"/><text class="t" x="250" y="82" text-anchor="middle">CLIENTE</text>
-        <text class="a" x="100" y="135">- nome: str</text><text class="a" x="100" y="170">- email: str</text>
-        <text class="a" x="100" y="240">+ fazerPedido()</text>
-        <rect x="536" y="42" width="336" height="56" fill="var(--acento)"/><text class="t" x="704" y="82" text-anchor="middle">PEDIDO</text>
-        <text class="a" x="554" y="135">- data: date</text><text class="a" x="554" y="170">- status: Status</text>
-        <text class="a" x="554" y="240">+ total()</text>
-        <rect x="990" y="42" width="336" height="56" fill="var(--teal)"/><text class="t" x="1158" y="82" text-anchor="middle">ITEM</text>
-        <text class="a" x="1008" y="135">- produto: str</text><text class="a" x="1008" y="170">- preco: float</text>
-        <text class="a" x="1008" y="240">+ subtotal()</text>
-        <text class="a" x="440" y="155">1 → *</text><text class="a" x="910" y="155">1 ◆ *</text>
-      </g>
-
-    </svg>
-    <div class="lado" style="position:absolute;left:96px;top:620px;width:1408px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">📦</div><div><b>Cada caixa = 1 classe</b><span>nome · atributos · métodos</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">🔒</div><div><b>"-" privado · "+" público</b><span>quem pode mexer em cada coisa</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">◆</div><div><b>Linhas = relações</b><span>1 → * um cliente, muitos pedidos · ◆ composição</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">documentação</span><h2 class="tit enx">A planta do sistema</h2></header>
+    <i data-passos="3"></i>
+    <div class="dgs" id="dgS"><svg viewBox="0 0 1408 330"><g fill="none" stroke="#111214" stroke-width="5"><path class="li" d="M390 150H524"/><path class="li" d="M884 150H1018"/><path class="li" d="M884 150l22 -12l22 12l-22 12z" fill="#111214"/></g><g class="li" font-family="Inter" font-weight="800" font-size="22" text-anchor="middle"><text x="457" y="130">1 → vários</text><text x="957" y="118">1 → vários</text></g></svg><div class="uml" style="left:30px;--m:#111214"><h3>Cliente</h3><div class="at"><i>-</i> nome<br><i>-</i> email</div><div class="me"><i>+</i> fazerPedido()</div></div><div class="uml" style="left:524px;--m:#D7141D"><h3>Pedido</h3><div class="at"><i>-</i> data<br><i>-</i> status</div><div class="me"><i>+</i> total()</div></div><div class="uml" style="left:1018px;--m:#0A8A94"><h3>Item</h3><div class="at"><i>-</i> produto<br><i>-</i> preco</div><div class="me"><i>+</i> subtotal()</div></div></div>
+    <div class="exemplo" id="dgE"><span>👩🏽 Ana</span><span>🧾 🧾</span><span>🍔 🥤 🍟</span></div>
+    <div class="fala" id="dgF"></div>
   </section>
 
   <section class="slide quizslide" id="quiz1" data-nome="Quiz 1">
-    <span class="qtag en">// QUIZ 1 · POO</span>
+    <span class="qtag en">QUIZ 1 · POO</span>
     <div class="qpergunta en" style="--d:100">Na fábrica de bolos,<br>o bolo de morango é um…</div>
-    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#q1e">
-      <button class="op"><span class="l">A</span>Classe</button>
-      <button class="op"><span class="l">B</span>Objeto</button>
-      <button class="op"><span class="l">C</span>Método</button>
-      <button class="op"><span class="l">D</span>Enum</button>
+    <div class="quiz q4" data-certa="1" data-explica="#quiz1E">
+      <button class="op enx" style="--d:250"><span class="l">A</span>Classe</button>
+      <button class="op enx" style="--d:360"><span class="l">B</span>Objeto</button>
+      <button class="op enx" style="--d:470"><span class="l">C</span>Método</button>
+      <button class="op enx" style="--d:580"><span class="l">D</span>Enum</button>
     </div>
-    <div class="explica" id="q1e">A <b>classe</b> é a forma. Cada bolo feito com ela é um <b>objeto</b>. 🎂</div>
+    <div class="cena"></div>
+    <div class="explica" id="quiz1E">A <b>classe</b> é a forma. Cada bolo feito com ela é um <b>objeto</b>. 🎂</div>
   </section>
 
   <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
-    <h1 class="mega"><span class="en">Toda resposta de API</span><br><span class="en" style="--d:200">é um objeto</span><br><span class="en destaque" style="--d:400">virando JSON.</span></h1>
+    <h1 class="mega"><span class="en">Toda resposta</span><span class="en" style="--d:200">de API é um objeto</span><span class="en destaque" style="--d:450">virando JSON.</span></h1>
+    <div class="vira3 en" style="--d:700"><div id="imB"></div><b>→</b><pre class="cd" id="imJ"></pre></div>
   </section>
 
   <section class="slide" id="sintaxe" data-nome="JSON: sintaxe">
-    <header class="cab"><span class="cod">// 14 · padrão JSON</span><h2 class="tit enx">JSON = ficha padronizada</h2></header>
-<div class="dark en" data-sem-clique style="--d:150"><button class="tk" data-i="0">{</button>
-  <button class="tk" data-i="1"><span class="f">"nome"</span></button><button class="tk" data-i="2">:</button> <span class="s">"Ana"</span><button class="tk" data-i="3">,</button>
-  <span class="f">"idade"</span>: <span class="n">16</span>,
-  <span class="f">"turma"</span>: <span class="s">"DS-1"</span>
-<button class="tk" data-i="0">}</button></div>
-    <figure class="foto zoom" style="margin:0;--d:200"><img src="img/ficha.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"></figure>
-    <div class="regras" id="sR">
-      <div>👆 clique nos símbolos do código</div>
-    </div>
+    <header class="cab"><span class="cod">padrão JSON · clique nos símbolos coloridos</span><h2 class="tit enx">JSON = ficha padronizada</h2></header>
+    <div class="ed sj enx" data-sem-clique><div class="aba"><i></i><i></i><i></i><b>JSON</b></div><pre class="cd" id="siC"></pre></div>
+    <div class="ficha enr" id="siK"><h3>FICHA</h3><div class="lf"><b>nome</b><i>:</i><span>Ana</span></div><div class="lf"><b>idade</b><i>:</i><span>16</span></div><div class="lf"><b>turma</b><i>:</i><span>DS-1</span></div></div>
+    <div class="fala" id="siF"></div>
   </section>
 
   <section class="slide" id="tipos" data-nome="Tipos de dados">
-    <header class="cab"><span class="cod">// 15 · tipos de dados</span><h2 class="tit enx">6 tipos e só</h2></header>
-<div class="dark en" data-sem-clique style="--d:150">{
-  <span class="f">"nome"</span>: <button class="tk" data-t="0"><span class="s">"Ana"</span></button>,
-  <span class="f">"idade"</span>: <button class="tk" data-t="1"><span class="n">16</span></button>,
-  <span class="f">"aprovada"</span>: <button class="tk" data-t="2"><span class="k">true</span></button>,
-  <span class="f">"apelido"</span>: <button class="tk" data-t="3"><span class="k">null</span></button>,
-  <span class="f">"notas"</span>: <button class="tk" data-t="4">[<span class="n">8</span>, <span class="n">9.5</span>]</button>,
-  <span class="f">"escola"</span>: <button class="tk" data-t="5">{ <span class="f">"cidade"</span>: <span class="s">"SP"</span> }</button>
-}</div>
-    <div class="info en" style="--d:300"><h3 id="tT">Clique num valor</h3><p id="tP">Cada valor tem um tipo. Vamos descobrir os 6!</p></div>
-    <div class="cont" id="tC">0/6 tipos</div>
+    <header class="cab"><span class="cod">tipos de dados · clique nos valores</span><h2 class="tit enx">6 tipos e só</h2></header>
+    <div class="ed sj enx" data-sem-clique><div class="aba"><i></i><i></i><i></i><b>JSON</b></div><pre class="cd" id="tiC"></pre></div>
+    <div class="tipo enr"><div class="des" id="tiD"></div><h3 id="tT"></h3><p id="tP"></p></div><div class="cont" id="tC"></div>
   </section>
 
   <section class="slide" id="colecao" data-nome="Coleção de objetos">
-    <header class="cab"><span class="cod">// 16 · coleção</span><h2 class="tit enx">Uma lista de fichas</h2></header>
-<div class="dark en" style="--d:150">[
-  { <span class="f">"id"</span>: <span class="n">1</span>, <span class="f">"nome"</span>: <span class="s">"Ana"</span>,   <span class="f">"nota"</span>: <span class="n">9</span> },
-  { <span class="f">"id"</span>: <span class="n">2</span>, <span class="f">"nome"</span>: <span class="s">"Bruno"</span>, <span class="f">"nota"</span>: <span class="n">7</span> },
-  { <span class="f">"id"</span>: <span class="n">3</span>, <span class="f">"nome"</span>: <span class="s">"Caio"</span>,  <span class="f">"nota"</span>: <span class="n">10</span> }
-]</div>
-    <img class="robo zoom" src="img/robo-json.png" alt="" style="--d:300" onerror="this.remove()">
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">[ ]</div><div><b>Colchetes = lista</b><span>Várias fichas, uma depois da outra, separadas por vírgula.</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">{ }</div><div><b>Chaves = um objeto</b><span>Cada aluno é uma ficha com os mesmos campos.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">🌐</div><div><b>É assim que APIs respondem</b><span><code>GET /alunos</code> → volta uma lista dessas!</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">coleção</span><h2 class="tit enx">Uma lista de fichas</h2></header>
+    <i data-passos="3"></i>
+    <div class="fichas" id="coK"></div>
+    <div class="ed cj enr"><div class="aba"><i></i><i></i><i></i><b>JSON</b></div><pre class="cd" id="coJ"></pre></div>
+    <div class="fala" id="coF"></div>
   </section>
 
-<!-- VIVO:montaj -->
   <section class="slide" id="montaj" data-nome="Monte o JSON">
-    <header class="cab"><span class="cod">// laboratório · escolha e veja</span><h2 class="tit enx">Monte a ficha do livro</h2></header>
-    <div class="mj-ctl" data-sem-clique id="mjC"></div>
-    <pre class="mj-out" id="mjO"></pre>
-    <div class="mj-st" id="mjS"></div>
+    <header class="cab"><span class="cod">laboratório · qual é o jeito certo?</span><h2 class="tit enx">Monte a ficha do livro</h2></header>
+    <div class="perg enx"><small id="mjN"></small><h3 id="mjP"></h3><div id="mjO" data-sem-clique></div></div>
+    <div class="ed mjx enr"><div class="aba"><i></i><i></i><i></i><b>livro.json</b></div><pre class="cd" id="mjJ"></pre></div>
+    <div class="fala" id="mjF"></div>
   </section>
 
   <section class="slide quizslide" id="quizm4" data-nome="Pausa rápida">
-    <span class="qtag en">// PAUSA RÁPIDA</span>
+    <span class="qtag en">PAUSA RÁPIDA</span>
     <div class="qpergunta en" style="--d:100">Qual destes é um<br><span class="destaque">JSON válido</span>?</div>
-    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#qm4e">
-      <button class="op"><span class="l">A</span>{ 'titulo': 'Duna' }</button>
-      <button class="op"><span class="l">B</span>{ "ativo": True }</button>
-      <button class="op"><span class="l">C</span>{ "ano": 1965, "ativo": true }</button>
+    <div class="quiz" data-certa="2" data-explica="#quizm4E">
+      <button class="op enx" style="--d:250"><span class="l">A</span>{ 'titulo': 'Duna' }</button>
+      <button class="op enx" style="--d:360"><span class="l">B</span>{ "ativo": True }</button>
+      <button class="op enx" style="--d:470"><span class="l">C</span>{ "ano": 1965, "ativo": true }</button>
     </div>
-    <div class="explica" id="qm4e">JSON usa <b>aspas duplas</b> e <b>true/false/null</b> em minúsculo. A usa aspas simples; B usa o True do Python.</div>
+    <div class="cena"></div>
+    <div class="explica" id="quizm4E">JSON usa <b>aspas duplas</b> e <b>true/false/null</b> em minúsculo. A usa aspas simples; B usa o True do Python.</div>
   </section>
-<!-- /VIVO:montaj -->
+
   <section class="slide" id="validador" data-nome="Caça-erros JSON">
-    <header class="cab"><span class="cod">// QUIZ 2 · caça-erros</span><h2 class="tit enx">Esse JSON é válido?</h2></header>
-    <textarea id="vT" spellcheck="false"></textarea>
-    <div class="st en" style="--d:200"><div class="big" id="vB">…</div><p id="vM"></p></div>
-    <div class="erros" data-sem-clique>
-      <button class="btn sec" data-e="0">erro 1</button><button class="btn sec" data-e="1">erro 2</button>
-      <button class="btn sec" data-e="2">erro 3</button><button class="btn sec" data-e="3">erro 4</button>
-      <button class="btn" data-e="4" style="grid-column:span 2">✓ exemplo correto</button>
-    </div>
-    <div class="dica">✍️ Carregue um erro, a turma acha o problema e alguém corrige digitando aqui. O validador confere na hora.</div>
+    <header class="cab"><span class="cod">QUIZ 2 · caça-erros · dá para digitar!</span><h2 class="tit enx">Esse JSON é válido?</h2></header>
+    <textarea id="vT" spellcheck="false" aria-label="JSON"></textarea>
+    <div class="robo" id="vR"></div><div class="stv"><div id="vB"></div><p id="vM"></p></div>
+    <div class="fila fb" data-sem-clique id="vE"><button class="esc">erro 1</button><button class="esc">erro 2</button><button class="esc">erro 3</button><button class="esc">erro 4</button><button class="esc">✓ exemplo correto</button><button class="btn" id="vC">🔧 Consertar</button></div>
   </section>
 
   <section class="slide" id="python" data-nome="Python e JSON">
-    <header class="cab"><span class="cod">// 18 · python</span><h2 class="tit enx">Python ↔ JSON</h2></header>
-    <span class="rot" style="left:96px">PYTHON (dict)</span><span class="rot" style="left:864px">RESPOSTA JSON (jsonify)</span>
-<div class="dark py enx" style="--d:150">aluno = {
-    <span class="s">"nome"</span>: <span class="s">"Ana"</span>,
-    <span class="s">"ativo"</span>: <span class="k">True</span>,
-    <span class="s">"apelido"</span>: <span class="k">None</span>
-}</div>
-    <div class="seta pop" style="--d:500">⇄</div>
-<div class="dark js enr" style="--d:300">{
-  <span class="f">"nome"</span>: <span class="s">"Ana"</span>,
-  <span class="f">"ativo"</span>: <span class="k">true</span>,
-  <span class="f">"apelido"</span>: <span class="k">null</span>
-}</div>
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">🪄</div><div><b>return jsonify(aluno)</b><span>No Flask, o <b>jsonify</b> transforma o dict em resposta JSON.</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">✉️</div><div><b>Ele já põe o cabeçalho</b><span>Manda junto o <code>Content-Type: application/json</code> sozinho.</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">python</span><h2 class="tit enx">Python ↔ JSON</h2></header>
+    <i data-passos="2"></i>
+    <div class="ed pj enx"><div class="aba"><i></i><i></i><i></i><b>PYTHON (dict)</b></div><pre class="cd" id="pyA"></pre></div>
+    <button class="maq" id="pyM" data-sem-clique><i>⚙️</i><i>⚙️</i><b>jsonify</b></button>
+    <div class="ed jj enr"><div class="aba"><i></i><i></i><i></i><b>JSON</b></div><pre class="cd" id="pyB"></pre></div><div class="etc" id="pyE">🏷️ Content-Type: application/json</div>
+    <div class="fala" id="pyF"></div>
   </section>
 
-<!-- VIVO:bancoj -->
   <section class="slide" id="bancoj" data-nome="Do banco ao JSON">
-    <header class="cab"><span class="cod">// simulação · a viagem do dado</span><h2 class="tit enx">Do banco ao JSON</h2></header>
-    <div class="bj-et">
-      <div class="bj-c" data-k="0"><b><span>🗄️</span> 1. Banco</b><pre>ID │ TITULO │ AUTOR │ ANO
- 1 │ Duna   │ Frank │ 1965</pre></div>
-      <div class="bj-c" data-k="1"><b><span>🐍</span> 2. fetchone()</b><pre>livro = <span class="y">(1, 'Duna',
-  'Frank Herbert', 1965)</span>
-<span style="color:#888"># uma tupla</span></pre></div>
-      <div class="bj-c" data-k="2"><b><span>📒</span> 3. dict</b><pre>{<span class="b">'id_livro'</span>: 1,
- <span class="b">'titulo'</span>: <span class="g">'Duna'</span>,
- <span class="b">'disponivel'</span>: <span class="y">True</span>,
- <span class="b">'resumo'</span>: <span class="y">None</span>}</pre></div>
-      <div class="bj-c" data-k="3"><b><span>📨</span> 4. jsonify → JSON</b><pre>{<span class="b">"id_livro"</span>: 1,
- <span class="b">"titulo"</span>: <span class="g">"Duna"</span>,
- <span class="b">"disponivel"</span>: <span class="y">true</span>,
- <span class="b">"resumo"</span>: <span class="y">null</span>}</pre></div>
-    </div>
-    <div class="bj-exp" id="bjX"></div>
-    <div class="bj-nav" data-sem-clique><button class="btn vv-b2" id="bjA">◀</button><button class="btn" id="bjP">▶ próximo passo</button><span id="bjN"></span></div>
+    <header class="cab"><span class="cod">simulação · a viagem do dado</span><h2 class="tit enx">Do banco ao JSON</h2></header>
+    <i data-passos="3"></i>
+    <div class="est4" id="bjE"><div><b>🗄️ 1. Banco</b><table><tr><th>ID</th><th>TITULO</th><th>ANO</th></tr><tr class="l"><td>1</td><td>Duna</td><td>1965</td></tr></table></div><div><b>🐍 2. fetchone()</b><pre></pre></div><div><b>📒 3. dicionário</b><pre></pre></div><div><b>📨 4. jsonify</b><pre></pre></div></div>
+    <div class="fala" id="bjF"></div>
   </section>
-<!-- /VIVO:bancoj -->
+
   <section class="slide" id="pratica" data-nome="Mão na massa">
-    <header class="cab"><span class="cod">// 19 · mão na massa</span><h2 class="tit enx">Sua primeira ficha JSON</h2></header>
-    <div class="passos">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">1</div><div><b>Novo projeto Python</b><span>No DEV CODE, nome: <code>aula04-json</code></span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">2</div><div><b>Instale e digite</b><span><code>pip install flask</code> e o código ao lado (sem colar 😉).</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">3</div><div><b>Rode ▶ e abra</b><span><code>127.0.0.1:5000/aluno</code></span></div></div>
-      <div class="item" data-s="4"><div class="bola" style="background:#E3F5EA">⭐</div><div><b>Desafio</b><span>Coloque o <b>seu</b> nome e mais um campo: <code>"idade"</code>.</span></div></div>
-    </div>
-<div class="dark en" style="--d:200"><span class="k">from</span> flask <span class="k">import</span> Flask, <span class="f">jsonify</span>
-app = <span class="f">Flask</span>(__name__)
-
-<span class="f">@app.route</span>(<span class="s">"/aluno"</span>)
-<span class="k">def</span> <span class="f">aluno</span>():
-    dados = {<span class="s">"nome"</span>: <span class="s">"Ana"</span>}
-    <span class="k">return</span> <span class="f">jsonify</span>(dados)
-
-app.<span class="f">run</span>(debug=<span class="k">True</span>)</div>
-    <div class="saida" data-s="3">{"nome": "Ana"}</div>
+    <header class="cab"><span class="cod">mão na massa</span><h2 class="tit enx">Sua primeira ficha JSON</h2></header>
+    <i data-passos="5"></i>
+    <ol class="ps" data-sem-clique><li><b>Novo projeto Python</b><p>No DEV CODE, nome: <code>aula04-json</code></p></li><li><b>Instale o Flask</b><p>No terminal: <code>pip install flask</code></p></li><li><b>Digite o app.py</b><p>O código ao lado (sem colar 😉)</p></li><li><b>Rode ▶ e abra</b><p><code>127.0.0.1:5000/aluno</code></p></li><li><b>⭐ Desafio</b><p>Coloque o <b>seu</b> nome e mais um campo: <code>"idade"</code></p></li></ol>
+    <div class="ed enr" style="--d:200"><div class="aba"><i></i><i></i><i></i><b id="paT"></b></div><div class="pal" id="paL"></div></div>
   </section>
 
   <section class="slide" id="final" data-nome="Quiz final">
-    <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
+    <span class="qtag">QUIZ FINAL · <span id="fN">1</span>/5</span>
     <div class="barra-prog"><i id="fBar"></i></div>
     <div class="qpergunta" id="fP"></div>
     <div class="quiz" id="fQ" data-sem-clique></div>
@@ -488,182 +197,14 @@ app.<span class="f">run</span>(debug=<span class="k">True</span>)</div>
   </section>
 
   <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
-    <h1 class="mega"><span class="en">Agora você lê</span><br><span class="en destaque" style="--d:200" data-digita="JSON!" data-atraso="600"></span></h1>
-    <p class="sub en" style="--d:900">Próxima aula: <b>Web Services e REST</b> — nossa primeira API em Flask devolvendo JSON. 🔌</p>
+    <h1 class="mega"><span class="en">Agora você lê</span><span class="destaque" data-digita="JSON!" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:1500">Próxima aula: nossa <b>API em Flask</b> lendo os livros do banco e devolvendo <b>JSON</b>. 🔌</p>
+    <div class="fz en" style="--d:1700"><span data-fig="cel" id="fzA"></span><span data-fig="srv" id="fzB"></span></div>
   </section>
 
 </div>
 <script src="deck/deck.js?v=2"></script>
-<script src="deck/comum.js?v=1"></script>
-<script>
-  // ===== Fábrica de bolos =====
-  (() => {
-    const ic = { chocolate: "🍫", morango: "🍓", "limão": "🍋" };
-    let n = 0;
-    document.querySelectorAll("#fabrica .tg").forEach(t => t.onclick = e => {
-      e.stopPropagation(); document.querySelectorAll(`#fabrica .tg[data-g="${t.dataset.g}"]`).forEach(x => x.classList.remove("on")); t.classList.add("on");
-    });
-    $("bAssar").onclick = e => {
-      e.stopPropagation(); const f = $("forno");
-      if (n === 0) f.innerHTML = ""; if (n >= 6) { f.firstElementChild.remove(); }
-      const s = document.querySelector('#fabrica .tg.on[data-g="sabor"]').dataset.v, c = document.querySelector('#fabrica .tg.on[data-g="cob"]').dataset.v;
-      n++; const d = document.createElement("div"); d.className = "bolo";
-      d.innerHTML = `<span class="ico">🎂</span><b>bolo${n} = Bolo()</b><span>sabor = "${s}" ${ic[s]}<br>cobertura = "${c}"</span>`;
-      f.appendChild(d); confete(...centro(d));
-    };
-    Deck.on("fabrica", { entra() { n = 0; $("forno").innerHTML = '<div class="vazio">Cada bolo assado é um <b>objeto</b>.<br>Mesma forma, bolos diferentes!</div>'; } });
-  })();
-
-  // ===== Cofre (encapsulamento) =====
-  (() => {
-    let saldo = 100;
-    const mostra = () => $("cS").textContent = "R$ " + saldo;
-    $("cHack").onclick = e => {
-      e.stopPropagation(); $("cM").innerHTML = "🚫 <b>Bloqueado!</b> O saldo é privado. Só o próprio objeto mexe nele.";
-      $("cS").animate([{ transform: "translateX(-14px)" }, { transform: "translateX(14px)" }, { transform: "none" }], { duration: 280, iterations: 2 });
-      $("cS").style.color = "var(--acento)"; setTimeout(() => $("cS").style.color = "", 700);
-    };
-    $("cDep").onclick = e => { e.stopPropagation(); saldo += 50; mostra(); $("cM").innerHTML = "✅ Pelo <b>método</b> público pode! Ele confere a regra (valor &gt; 0) antes."; confete(...centro($("cS"))); };
-    Deck.on("cofre", { entra() { saldo = 100; mostra(); $("cM").textContent = "Tente mexer no saldo!"; } });
-  })();
-
-  // ===== Polimorfismo =====
-  (() => {
-    const res = ["📡 canal 5 no ar", "🌬️ 22 °C, ventando", "🎵 tocando música"];
-    $("bLigar").onclick = e => {
-      e.stopPropagation();
-      document.querySelectorAll("#polimorfismo .ap").forEach((a, i) => setTimeout(() => { a.classList.add("on"); $("p" + i).textContent = res[i]; }, i * 350));
-    };
-    Deck.on("polimorfismo", { entra() { document.querySelectorAll("#polimorfismo .ap").forEach((a, i) => { a.classList.remove("on"); $("p" + i).textContent = "ligar()"; }); } });
-  })();
-
-  // ===== Agregação x composição =====
-  (() => {
-    $("rB1").onclick = e => { e.stopPropagation(); $("rT1").classList.add("some"); $("rR1").innerHTML = "Os jogadores <b>continuam existindo</b>: podem ir pra outro time."; };
-    $("rB2").onclick = e => { e.stopPropagation(); $("rT2").classList.add("some"); document.querySelectorAll("#rP2 span").forEach((s, i) => setTimeout(() => s.classList.add("some"), i * 120)); $("rR2").innerHTML = "Os cômodos <b>somem junto</b>: não existe cozinha sem casa."; };
-    Deck.on("relacoes", { entra() { document.querySelectorAll("#relacoes .some").forEach(x => x.classList.remove("some")); $("rR1").textContent = ""; $("rR2").textContent = ""; } });
-  })();
-
-  // ===== Sintaxe JSON =====
-  (() => {
-    const R = ["{ } chaves abrem e fecham o objeto", "\"chave\" sempre com aspas DUPLAS", ": dois-pontos separa chave e valor", ", vírgula entre os pares (não no último!)"];
-    const vistos = new Set();
-    document.querySelectorAll("#sintaxe .tk").forEach(t => t.onclick = e => {
-      e.stopPropagation(); const i = +t.dataset.i; t.classList.add("on");
-      if (vistos.has(i)) return; vistos.add(i);
-      if (vistos.size === 1) $("sR").innerHTML = "";
-      const d = document.createElement("div"); d.textContent = R[i]; $("sR").appendChild(d);
-      d.animate([{ opacity: 0, transform: "translateX(30px)" }, { opacity: 1, transform: "none" }], { duration: 400 });
-      if (vistos.size === 4) confete(...centro(d));
-    });
-    Deck.on("sintaxe", { entra() { vistos.clear(); $("sR").innerHTML = "<div>👆 clique nos símbolos do código</div>"; document.querySelectorAll("#sintaxe .tk").forEach(t => t.classList.remove("on")); } });
-  })();
-
-  // ===== Tipos de dados =====
-  (() => {
-    const T = [
-      ["string", "Texto, sempre entre <b>aspas duplas</b>: \"Ana\"."],
-      ["number", "Número, <b>sem aspas</b>. Pode ter ponto: 16, 9.5."],
-      ["boolean", "Verdadeiro ou falso: <b>true</b> / <b>false</b> (tudo minúsculo)."],
-      ["null", "\"Não tem valor\". O campo existe, mas está <b>vazio</b>."],
-      ["array", "Uma <b>lista</b> entre colchetes [ ]."],
-      ["object", "Uma <b>ficha dentro da ficha</b>, entre chaves { }."]
-    ];
-    const vistos = new Set();
-    document.querySelectorAll("#tipos .tk").forEach(t => t.onclick = e => {
-      e.stopPropagation(); const i = +t.dataset.t;
-      document.querySelectorAll("#tipos .tk").forEach(x => x.classList.remove("on")); t.classList.add("on");
-      $("tT").textContent = T[i][0]; $("tP").innerHTML = T[i][1];
-      $("tT").parentElement.animate([{ transform: "scale(.96)", opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 400, easing: "cubic-bezier(.3,1.4,.5,1)" });
-      vistos.add(i); $("tC").textContent = vistos.size + "/6 tipos";
-      if (vistos.size === 6 && !t.dataset.f) { t.dataset.f = 1; $("tC").textContent = "🏆 6/6 — você conhece todos!"; confete(...centro($("tC"))); }
-    });
-    Deck.on("tipos", { entra() { vistos.clear(); $("tC").textContent = "0/6 tipos"; $("tT").textContent = "Clique num valor"; $("tP").textContent = "Cada valor tem um tipo. Vamos descobrir os 6!"; document.querySelectorAll("#tipos .tk").forEach(x => { x.classList.remove("on"); delete x.dataset.f; }); } });
-  })();
-
-  // ===== Validador JSON =====
-  (() => {
-    const EX = [
-      '{\n  "nome": "Ana",\n  "idade": 16,\n}',
-      "{\n  'nome': 'Ana',\n  'idade': 16\n}",
-      '{\n  nome: "Ana",\n  "idade": 16\n}',
-      '{\n  "nome": "Ana"\n  "idade": 16\n}',
-      '{\n  "nome": "Ana",\n  "idade": 16,\n  "aprovada": true\n}'
-    ];
-    const dica = t => {
-      if (/,\s*[}\]]/.test(t)) return "Tem uma <b>vírgula sobrando</b> antes de fechar.";
-      if (/'/.test(t)) return "JSON só aceita <b>aspas duplas</b> \" \".";
-      if (/[{,]\s*[A-Za-z_]+\s*:/.test(t)) return "Toda <b>chave precisa de aspas</b>: \"nome\".";
-      if (/"\s*\n\s*"/.test(t) || /[\d"el]\s*\n\s*"/.test(t)) return "Está <b>faltando uma vírgula</b> entre os campos.";
-      if (/\/\//.test(t)) return "JSON <b>não aceita comentários</b>.";
-      return "Confira chaves, aspas e vírgulas.";
-    };
-    let foiErro = false;
-    const valida = () => {
-      const t = $("vT").value;
-      try { JSON.parse(t); $("vB").textContent = "✅ VÁLIDO"; $("vB").style.color = "var(--ok)"; $("vM").innerHTML = "Tudo certo! Uma API aceitaria esse JSON."; $("vT").className = "ok"; if (foiErro) { foiErro = false; confete(...centro($("vB"))); } }
-      catch { $("vB").textContent = "❌ INVÁLIDO"; $("vB").style.color = "var(--acento)"; $("vM").innerHTML = dica(t); $("vT").className = "ruim"; foiErro = true; }
-    };
-    $("vT").addEventListener("input", valida);
-    $("vT").addEventListener("keydown", e => e.stopPropagation());
-    document.querySelectorAll("#validador .erros .btn").forEach(b => b.onclick = e => { e.stopPropagation(); $("vT").value = EX[+b.dataset.e]; foiErro = false; valida(); });
-    Deck.on("validador", { entra() { $("vT").value = EX[0]; foiErro = false; valida(); } });
-  })();
-
-  quizFinal([
-    ["A 'forma de bolo' na POO é a…", ["Classe", "Objeto", "Enum", "Porta"], 0],
-    ["O que o encapsulamento faz?", ["Apaga o objeto", "Protege dados e só deixa mexer por métodos", "Cria JSON", "Liga o servidor"], 1],
-    ["Qual destes JSON é VÁLIDO?", ["{ 'nome': 'Ana' }", "{ nome: \"Ana\" }", "{ \"nome\": \"Ana\" }", "{ \"nome\": \"Ana\", }"], 2],
-    ["Em JSON, [ ] representa…", ["Um objeto", "Uma lista (array)", "Um comentário", "Um texto"], 1],
-    ["No Flask, qual função devolve um dict como JSON?", ["jsonify()", "print()", "input()", "app.run()"], 0]
-  ], "Perfeito! POO e JSON dominados 🏆");
-</script>
-<!-- VIVO:js -->
-<script>
-(function(){
-  const $ = id => document.getElementById(id); const conf = el => { if (typeof confete === "function") { const r = el.getBoundingClientRect(); confete(r.left + r.width/2, r.top + r.height/2); } };
-  /* ---- monte o JSON ---- */
-  const F = [
-    ["titulo", [['"Duna"', 1, 'Texto (string) vai entre <b>aspas duplas</b>. ✔'], ["'Duna'", 0, 'Aspas <b>simples</b> não valem em JSON! Use <code>"Duna"</code>.'], ['Duna', 0, 'Texto <b>sem aspas</b>: o JSON acha que é um comando e quebra.']]],
-    ["ano_publicacao", [['1965', 1, 'Número vai <b>sem aspas</b>. ✔'], ['"1965"', 2, 'É válido, mas vira <b>texto</b>, não número: não dá para fazer contas. 🤏'], ['1.965', 2, 'Válido, mas é o número <b>um vírgula nove</b>… JSON usa ponto como decimal!']]],
-    ["disponivel", [['true', 1, 'Verdadeiro/falso em JSON é <code>true</code>/<code>false</code>, <b>minúsculo</b>. ✔'], ['True', 0, '<code>True</code> com maiúscula é do <b>Python</b>, não do JSON. O <b>jsonify</b> faz essa troca para você.'], ['"sim"', 2, 'Válido, mas é só um <b>texto</b>. Para sim/não, use <code>true</code>/<code>false</code>.']]],
-    ["generos", [['["ficção", "aventura"]', 1, 'Lista = <b>colchetes</b> [ ] com itens separados por <b>vírgula</b>. ✔'], ['"ficção", "aventura"', 0, 'Vários valores <b>sem colchetes</b>: o JSON não entende. Use <code>[ ]</code>.'], ['["ficção" "aventura"]', 0, 'Faltou a <b>vírgula</b> entre os itens da lista!']]]
-  ];
-  let esc;
-  function mj(){
-    $("mjC").innerHTML = F.map((f, i) => '<div class="mj-l"><b>' + f[0] + '</b>' + f[1].map((o, j) => '<button class="vv-btn' + (esc[i] === j ? ' on' : '') + '" data-f="' + i + '" data-o="' + j + '">' + o[0].replace(/</g,"&lt;") + '</button>').join("") + '</div>').join("");
-    $("mjC").querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); esc[+b.dataset.f] = +b.dataset.o; mj(); dica(+b.dataset.f); });
-    const ruim = F.some((f, i) => f[1][esc[i]][1] === 0);
-    $("mjO").classList.toggle("bad", ruim);
-    $("mjO").innerHTML = "{\n" + F.map((f, i) => { const o = f[1][esc[i]]; const v = o[0].replace(/</g,"&lt;"); return '  <span class="k">"' + f[0] + '"</span>: ' + (o[1] === 0 ? '<span class="x">' + v + '</span>' : '<span class="' + (/^[\d.]+$|^true$/.test(o[0]) ? 'n' : 's') + '">' + v + '</span>'); }).join(",\n") + "\n}";
-  }
-  function dica(i){
-    const ruim = F.some((f, k) => f[1][esc[k]][1] === 0), meh = F.some((f, k) => f[1][esc[k]][1] === 2);
-    const tt = ruim ? '❌ JSON inválido' : meh ? '⚠️ Válido, mas dá para melhorar' : '✅ JSON perfeito!';
-    $("mjS").innerHTML = '<span class="tt">' + tt + '</span>' + (i >= 0 ? '<b>' + F[i][0] + ':</b> ' + F[i][1][esc[i]][2] : 'Troque as opções à esquerda e veja o JSON mudar. A borda fica <b>vermelha</b> quando o JSON quebra.');
-    if (!ruim && !meh && i >= 0) conf($("mjO"));
-  }
-  Deck.on("montaj", { entra(){ esc = [0, 0, 0, 0]; mj(); dica(-1); } });
-
-  /* ---- do banco ao JSON ---- */
-  const B = [
-    "O livro está guardado no <b>banco de dados</b>, numa tabela com linhas e colunas — como uma planilha.",
-    "O <code>cursor.fetchone()</code> traz a linha para o Python como uma <b>tupla</b>: só os valores, na ordem, <b>sem os nomes</b> das colunas. 🤔 Quem lê não sabe o que é o 1965…",
-    "Então montamos um <b>dicionário</b>: cada valor ganha um <b>nome</b> (chave). Repare: é Python, com aspas simples, <code>True</code> e <code>None</code>.",
-    "<code>return jsonify(livro)</code> transforma o dict em <b>JSON</b>: aspas <b>duplas</b>, <code>True → true</code>, <code>None → null</code>. É isso que o Postman/navegador recebe! 🎉"
-  ];
-  let bk = 0;
-  function bm(){
-    document.querySelectorAll("#bancoj .bj-c").forEach((c, i) => { c.classList.toggle("vis", i <= bk); c.classList.toggle("on", i === bk); });
-    $("bjX").innerHTML = B[bk]; $("bjN").textContent = (bk + 1) + "/" + B.length;
-    $("bjP").textContent = bk === B.length - 1 ? "↺ de novo" : "▶ próximo passo";
-    if (bk === B.length - 1) conf(document.querySelector('#bancoj .bj-c[data-k="3"]'));
-  }
-  $("bjP").onclick = e => { e.stopPropagation(); bk = bk === B.length - 1 ? 0 : bk + 1; bm(); };
-  $("bjA").onclick = e => { e.stopPropagation(); if (bk) { bk--; bm(); } };
-  Deck.on("bancoj", { entra(){ bk = 0; bm(); } });
-})();
-</script>
-<!-- /VIVO:js -->
+<script src="deck/vivo.js?v=2"></script>
+<script src="aula.js?v=1"></script>
 </body>
 </html>
