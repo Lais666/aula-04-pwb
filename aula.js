@@ -22,8 +22,7 @@
   quizCena("revisao", (c, x) => { x.innerHTML = `<div class="mesa"><span>${FIG.cel.replace("<svg", '<svg height="150"')}</span><span>${FIG.srv.replace("<svg", '<svg height="150"')}</span></div>`; }, async (r, x) => { const [a, b] = todos(".mesa > span", x); await r.voa('POST + { "nome": "Ana" }', a, b, { dur: 1300, arco: 40 }); pula(b); await r.espera(300); x.firstChild.insertAdjacentHTML("beforeend", '<div class="carimbo2 bom">201</div>'); });
 
   /* ===== roteiro ===== */
-  cena("roteiro", async c => { const L = [["Classe e objeto", "A forma e o bolo.", bolo("morango", "chantilly")], ["Pilares", "O cofre, a família e o controle remoto.", "🔐"], ["JSON", "A ficha que as APIs trocam.", "📇"], ["Caça-erros", "Ache o erro no JSON, ao vivo.", "🔎"]]; $("rcS").innerHTML = ""; await c.espera(400);
-    for (const [i, [t, d, e]] of L.entries()) { $("rcS").insertAdjacentHTML("beforeend", `<div class="rec"><div>${e}</div><h3></h3><p>${d}</p></div>`); const p = $("rcS").lastChild; p.animate([{ transform: "translateY(-600px) rotate(14deg)" }, { transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)` }], { duration: 600, easing: "cubic-bezier(.3,1.3,.5,1)", fill: "forwards" }); await c.espera(350); await c.digita(um("h3", p), t, { simples: true, vel: 26 }); } });
+  Roteiro([["Classe e objeto", "A forma e o bolo.", "classe"], ["Pilares", "O cofre, a família e o controle remoto.", "pilares"], ["JSON", "A ficha que as APIs trocam.", "json"], ["Caça-erros", "Ache o erro no JSON, ao vivo.", "cacaerros"]]);
 
   /* ===== tour: cartas ===== */
   (() => { const L = [["Classe", "🍰", "a forma"], ["Objeto", "🎂", "o bolo pronto"], ["Atributo", "🏷️", "o que ele tem"], ["Método", "🏃", "o que ele faz"], ["Encapsulamento", "🔐", "o cofre"], ["Herança", "👪", "puxou da família"], ["Interface", "🤝", "o combinado"], ["Polimorfismo", "📺", "cada um do seu jeito"], ["Enum", "🚦", "lista fechada"], ["Agregação", "🏆", "vive sem o grupo"], ["Composição", "🏠", "some junto com o todo"]];
